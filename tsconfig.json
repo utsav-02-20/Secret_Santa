@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/lib/amplify-outputs-loader": ["./lib/amplify_outputs.placeholder.json"]
     }
   },
   "include": [

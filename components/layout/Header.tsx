@@ -6,6 +6,7 @@ import type { DemoMember, TabId } from '@/lib/types';
 import { useAmbient } from './AmbientCanvases';
 
 interface HeaderProps {
+  isLiveAws?: boolean;
   currentMember: DemoMember;
   demoSwitchUsers: DemoMember[];
   onSwitchUser: (memberId: string) => void;
@@ -15,6 +16,7 @@ interface HeaderProps {
 }
 
 export function Header({
+  isLiveAws = false,
   currentMember,
   demoSwitchUsers,
   onSwitchUser,
@@ -185,36 +187,38 @@ export function Header({
                   </div>
                 </div>
 
-                <div className="border-b border-warmBorder px-2 py-2">
-                  <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-stoneMuted">
-                    Switch Demo User
+                {!isLiveAws && (
+                  <div className="border-b border-warmBorder px-2 py-2">
+                    <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-stoneMuted">
+                      Switch Demo User
+                    </div>
+                    {demoSwitchUsers.map((user) => {
+                      const selected = user.id === currentMember.id;
+                      return (
+                        <button
+                          key={user.id}
+                          type="button"
+                          onClick={() => {
+                            onSwitchUser(user.id);
+                            setDropdownOpen(false);
+                          }}
+                          className={`flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs transition ${
+                            selected
+                              ? 'bg-crimsonSoft font-semibold text-crimson'
+                              : 'text-ink hover:bg-parchment'
+                          }`}
+                        >
+                          <span className="truncate">
+                            {user.displayName} ({user.city})
+                          </span>
+                          <span className="ml-2 shrink-0 text-[10px] uppercase opacity-75">
+                            {user.role === 'HOST' ? 'Host' : 'Member'}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
-                  {demoSwitchUsers.map((user) => {
-                    const selected = user.id === currentMember.id;
-                    return (
-                      <button
-                        key={user.id}
-                        type="button"
-                        onClick={() => {
-                          onSwitchUser(user.id);
-                          setDropdownOpen(false);
-                        }}
-                        className={`flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs transition ${
-                          selected
-                            ? 'bg-crimsonSoft font-semibold text-crimson'
-                            : 'text-ink hover:bg-parchment'
-                        }`}
-                      >
-                        <span className="truncate">
-                          {user.displayName} ({user.city})
-                        </span>
-                        <span className="ml-2 shrink-0 text-[10px] uppercase opacity-75">
-                          {user.role === 'HOST' ? 'Host' : 'Member'}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                )}
 
                 <div className="p-1.5">
                   <button
@@ -267,7 +271,7 @@ export function Header({
                     }}
                     className="flex w-full items-center rounded-xl px-3 py-2 text-left text-xs font-semibold text-crimson transition hover:bg-crimsonSoft"
                   >
-                    Sign Out / Reset Demo
+                    {isLiveAws ? 'Sign Out' : 'Sign Out / Reset Demo'}
                   </button>
                 </div>
               </div>

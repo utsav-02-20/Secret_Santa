@@ -8,9 +8,12 @@ import { useAmbient } from '../layout/AmbientCanvases';
 interface LobbyTabProps {
   state: ExchangeState;
   currentMember: DemoMember;
+  drawBusy?: boolean;
+  isLiveAws?: boolean;
   onOpenInvite: () => void;
   onRunDraw: () => void;
   onResetDraw: () => void;
+  onRepairDropout?: (memberId: string) => void;
   onAddExclusion: (fromMemberId: string, toMemberId: string) => void;
   onDeleteExclusion: (exclusionId: string) => void;
   onToggleChainRepairDemo: () => void;
@@ -19,9 +22,12 @@ interface LobbyTabProps {
 export function LobbyTab({
   state,
   currentMember,
+  drawBusy = false,
+  isLiveAws = false,
   onOpenInvite,
   onRunDraw,
   onResetDraw,
+  onRepairDropout,
   onAddExclusion,
   onDeleteExclusion,
   onToggleChainRepairDemo,
@@ -196,11 +202,12 @@ export function LobbyTab({
 
             {isHost && (
               <div className="flex flex-wrap items-center gap-2">
-                {state.status === 'DRAWN' && (
+                {state.status === 'DRAWN' && !isLiveAws && (
                   <button
                     type="button"
                     onClick={onResetDraw}
-                    className="rounded-xl border border-warmBorder bg-parchment px-3 py-2 text-xs font-semibold text-ink transition hover:border-crimson/30"
+                    disabled={drawBusy}
+                    className="rounded-xl border border-warmBorder bg-parchment px-3 py-2 text-xs font-semibold text-ink transition hover:border-crimson/30 disabled:opacity-50"
                   >
                     Reset Draw
                   </button>
@@ -208,11 +215,14 @@ export function LobbyTab({
                 <button
                   type="button"
                   onClick={onRunDraw}
-                  className="rounded-xl bg-crimson px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-crimsonHover"
+                  disabled={drawBusy}
+                  className="rounded-xl bg-crimson px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-crimsonHover disabled:opacity-50"
                 >
-                  {state.status === 'DRAWN'
-                    ? 'Re-run Secret Santa Draw'
-                    : 'Run Secret Santa Draw'}
+                  {drawBusy
+                    ? 'Running Lambda...'
+                    : state.status === 'DRAWN'
+                      ? 'Re-run Secret Santa Draw'
+                      : 'Run Secret Santa Draw'}
                 </button>
               </div>
             )}
@@ -271,15 +281,30 @@ export function LobbyTab({
                         )}
                       </td>
                       <td className="px-5 py-3.5 text-right">
-                        {state.status === 'DRAWN' ? (
-                          <span className="inline-flex rounded-full bg-crimsonSoft px-2.5 py-0.5 text-xs font-semibold text-crimson">
-                            Assigned · Hidden
-                          </span>
-                        ) : (
-                          <span className="inline-flex rounded-full bg-parchment px-2.5 py-0.5 text-xs font-medium text-stoneMuted">
-                            Waiting
-                          </span>
-                        )}
+                        <div className="inline-flex items-center justify-end gap-2">
+                          {state.status === 'DRAWN' ? (
+                            <span className="inline-flex rounded-full bg-crimsonSoft px-2.5 py-0.5 text-xs font-semibold text-crimson">
+                              Assigned · Hidden
+                            </span>
+                          ) : (
+                            <span className="inline-flex rounded-full bg-parchment px-2.5 py-0.5 text-xs font-medium text-stoneMuted">
+                              Waiting
+                            </span>
+                          )}
+                          {isLiveAws &&
+                            isHost &&
+                            state.status === 'DRAWN' &&
+                            !isSelf &&
+                            onRepairDropout && (
+                              <button
+                                type="button"
+                                onClick={() => onRepairDropout(member.id)}
+                                className="rounded-lg border border-warmBorder px-2 py-1 text-[11px] font-semibold text-stoneMuted transition hover:border-crimson/30 hover:text-crimson"
+                              >
+                                Dropout
+                              </button>
+                            )}
+                        </div>
                       </td>
                     </tr>
                   );

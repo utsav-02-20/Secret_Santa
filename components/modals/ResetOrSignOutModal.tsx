@@ -2,12 +2,14 @@
 
 interface ResetOrSignOutModalProps {
   open: boolean;
+  isLiveAws?: boolean;
   onClose: () => void;
   onConfirmReset: () => void;
 }
 
 export function ResetOrSignOutModal({
   open,
+  isLiveAws = false,
   onClose,
   onConfirmReset,
 }: ResetOrSignOutModalProps) {
@@ -31,11 +33,12 @@ export function ResetOrSignOutModal({
             id="resetModalTitle"
             className="font-serif text-xl font-semibold text-ink"
           >
-            Reset Demo Exchange?
+            {isLiveAws ? 'Sign Out of Secret Santa?' : 'Reset Demo Exchange?'}
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-stoneMuted">
-            This restores the 6-city demo group, clears any drawn assignments,
-            and resets the wax-seal envelope.
+            {isLiveAws
+              ? 'You will be signed out of your Amazon Cognito session and returned to the login screen.'
+              : 'This restores the 6-city demo group, clears any drawn assignments, and resets the wax-seal envelope.'}
           </p>
 
           <div className="mt-6 flex justify-end gap-2.5">
@@ -54,7 +57,7 @@ export function ResetOrSignOutModal({
               }}
               className="rounded-xl bg-crimson px-4 py-2 text-xs font-semibold text-white transition hover:bg-crimsonHover"
             >
-              Reset Demo
+              {isLiveAws ? 'Sign Out' : 'Reset Demo'}
             </button>
           </div>
         </div>
