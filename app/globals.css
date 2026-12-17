@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-parchment: #F8FAFC;
+  --color-ink: #1A2420;
+  --color-stoneMuted: #5B6762;
+  --color-warmBorder: #DCE5E1;
+  --color-crimson: #B22222;
+  --color-crimsonHover: #8F1B1B;
+  --color-crimsonSoft: #FDF2F2;
+  --color-pine: #1E5631;
+  --color-pineHover: #164024;
+  --color-pineSoft: #EDF5F0;
+  --color-gold: #C49A45;
+  --color-goldSoft: #FBF6EA;
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F8FAFC;
+    color: #1A2420;
+  }
+
+  html.dark {
+    background-color: #0F1713;
+    color: #F2F5F3;
+    color-scheme: dark;
+  }
+
+  html.dark input,
+  html.dark select,
+  html.dark textarea {
+    background-color: #0F1713;
+    border-color: #2D4238;
+    color: #F2F5F3;
+  }
+}
+
+/* Midnight Winter Dark Mode surface & lifted-accent token overrides */
+:where(html.dark) .bg-parchment {
+  background-color: #0F1713;
+}
+
+:where(html.dark) .bg-white {
+  background-color: #16221C;
+}
+
+:where(html.dark) .border-warmBorder {
+  border-color: #25362E;
+}
+
+:where(html.dark) .text-ink {
+  color: #F2F5F3;
+}
+
+:where(html.dark) .text-stoneMuted {
+  color: #9FB0A8;
+}
+
+:where(html.dark) .text-crimson {
+  color: #F07B7B;
+}
+
+:where(html.dark) .bg-crimsonSoft {
+  background-color: rgba(178, 34, 34, 0.22);
+}
+
+:where(html.dark) .border-crimson\/20,
+:where(html.dark) .border-crimson\/30 {
+  border-color: rgba(240, 123, 123, 0.35);
+}
+
+:where(html.dark) .text-pine {
+  color: #6EE79E;
+}
+
+:where(html.dark) .bg-pineSoft {
+  background-color: rgba(30, 86, 49, 0.28);
+}
+
+:where(html.dark) .text-gold {
+  color: #E8C574;
+}
+
+:where(html.dark) .bg-goldSoft {
+  background-color: rgba(196, 154, 69, 0.18);
+}
+
+/* Signature paper-grain overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Diagonal festive stationery stripe */
+.stationery-stripe {
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #B22222 0 10px,
+    #FFFFFF 10px 17px,
+    #1E5631 17px 27px,
+    #FFFFFF 27px 34px
+  );
+}
+
+html.dark .stationery-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #B22222 0 10px,
+    #E2E8F0 10px 17px,
+    #236B3B 17px 27px,
+    #E2E8F0 27px 34px
+  );
+}
+
+/* Desktop & mobile navigation active states */
+.tab-btn {
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.tab-btn.active {
+  color: #1A2420;
+  font-weight: 600;
+}
+
+html.dark .tab-btn.active {
+  color: #F2F5F3;
+}
+
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #B22222;
+}
+
+html.dark .tab-btn.active::after {
+  background-color: #F07B7B;
+}
+
+.mobile-tab-btn.active {
+  color: #B22222;
+}
+
+html.dark .mobile-tab-btn.active {
+  color: #F07B7B;
+}
+
+.mobile-tab-btn.active .m-icon-wrap {
+  background-color: #FDF2F2;
+  color: #B22222;
+}
+
+html.dark .mobile-tab-btn.active .m-icon-wrap {
+  background-color: rgba(178, 34, 34, 0.22);
+  color: #F07B7B;
+}
+
+/* Wax-seal break and slide-up reveal keyframes */
+@keyframes sealPress {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.seal-breaking {
+  animation: sealPress 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
